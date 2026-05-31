@@ -1,0 +1,12 @@
+{"type":"message","ts":1717200000000,"role":"user","text":"What's the weather in Tokyo and should I bring an umbrella?"}
+{"type":"model","ts":1717200000100,"model":"gpt-4o","prompt":"system + user: weather question for Tokyo","durationMs":820}
+{"type":"tool-call","ts":1717200000950,"name":"getWeather","args":{"city":"Tokyo","units":"metric"}}
+{"type":"tool-result","ts":1717200001210,"name":"getWeather","result":{"tempC":18,"condition":"light rain","humidity":81,"precipMm":2.4},"durationMs":260}
+{"type":"usage","ts":1717200001220,"inputTokens":412,"outputTokens":86,"model":"gpt-4o"}
+{"type":"model","ts":1717200001300,"model":"gpt-4o","prompt":"reason over weather tool result","durationMs":640}
+{"type":"tool-call","ts":1717200001950,"name":"getForecast","args":{"city":"Tokyo","hours":6}}
+{"type":"tool-result","ts":1717200002180,"name":"getForecast","result":{"chanceOfRain":0.72,"summary":"rain likely through the afternoon"},"durationMs":230}
+{"type":"usage","ts":1717200002190,"inputTokens":540,"outputTokens":120,"model":"gpt-4o"}
+{"type":"model","ts":1717200002260,"model":"gpt-4o","prompt":"compose final answer","durationMs":710}
+{"type":"message","ts":1717200002980,"role":"assistant","text":"It's 18°C with light rain in Tokyo and a 72% chance of rain through the afternoon — yes, bring an umbrella."}
+{"type":"usage","ts":1717200002990,"inputTokens":680,"outputTokens":58,"model":"gpt-4o"}
