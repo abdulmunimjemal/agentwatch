@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * agentwatch CLI — visualize a recorded agent session.
+ * agentvu CLI — visualize a recorded agent session.
  *
  * Usage:
- *   agentwatch <session.jsonl>            render the session as a dashboard
- *   agentwatch <session.jsonl> --follow   tail the file and render live
- *   agentwatch <session.jsonl> --json     print the parsed/summarized JSON
+ *   agentvu <session.jsonl>            render the session as a dashboard
+ *   agentvu <session.jsonl> --follow   tail the file and render live
+ *   agentvu <session.jsonl> --json     print the parsed/summarized JSON
  *
  * Exit codes: 0 ok, 2 on error (missing file / parse error).
  */
@@ -23,12 +23,12 @@ import { summarize } from "./session.js";
 
 const VERSION = "0.1.0";
 
-const HELP = `agentwatch — watch your AI agent think, live, in a beautiful terminal dashboard
+const HELP = `agentvu — watch your AI agent think, live, in a beautiful terminal dashboard
 
 Usage:
-  agentwatch <session.jsonl>            Render a recorded session
-  agentwatch <session.jsonl> --follow   Tail the file and render new events live
-  agentwatch <session.jsonl> --json     Print the parsed/summarized session as JSON
+  agentvu <session.jsonl>            Render a recorded session
+  agentvu <session.jsonl> --follow   Tail the file and render new events live
+  agentvu <session.jsonl> --json     Print the parsed/summarized session as JSON
 
 Options:
   -f, --follow    Live-tail the session file as events are appended.
@@ -37,11 +37,11 @@ Options:
   -v, --version   Show version.
 
 Record sessions with the library:
-  import { createRecorder, recordStep } from "agentwatch";
+  import { createRecorder, recordStep } from "agentvu";
 `;
 
 function fail(message: string): never {
-  process.stderr.write(`agentwatch: ${message}\n`);
+  process.stderr.write(`agentvu: ${message}\n`);
   process.exit(2);
 }
 

@@ -1,9 +1,9 @@
 /**
- * agentwatch — record your AI agent's run as structured events and watch it
+ * agentvu — record your AI agent's run as structured events and watch it
  * think, live, in a beautiful terminal dashboard.
  *
  * This is the library (record) entry point. The CLI (visualize) lives in
- * `cli.tsx` and ships as the `agentwatch` binary.
+ * `cli.tsx` and ships as the `agentvu` binary.
  */
 
 export type {

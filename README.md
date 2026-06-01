@@ -1,8 +1,8 @@
-# agentwatch
+# agentvu
 
 Watch your AI agent think, live, in a beautiful terminal dashboard.
 
-agentwatch is a tiny library + CLI that **records** an AI agent's run as a
+agentvu is a tiny library + CLI that **records** an AI agent's run as a
 stream of structured events and **visualizes** it as a gorgeous terminal
 dashboard — a timeline of model calls, tool calls (with args and results),
 tokens, cost and durations. Replay a finished run, or follow it live as it
@@ -17,10 +17,10 @@ happens.
 
 ```sh
 # global CLI
-npm install -g agentwatch
+npm install -g agentvu
 
 # or as a project dependency / library
-pnpm add agentwatch
+pnpm add agentvu
 ```
 
 Requires Node.js >= 18.
@@ -28,11 +28,11 @@ Requires Node.js >= 18.
 ## Visualize a session
 
 ```sh
-agentwatch examples/session.jsonl
+agentvu examples/session.jsonl
 ```
 
 ```
-agentwatch session.jsonl
+agentvu session.jsonl
 steps 3  tools getWeather,getForecast  tokens 1996  cost $0.02  dur 3.0s
 
 ▍ user What's the weather in Tokyo and should I bring an umbrella?
@@ -45,11 +45,11 @@ steps 3  tools getWeather,getForecast  tokens 1996  cost $0.02  dur 3.0s
 
 ### Live demo (`--follow`)
 
-Point agentwatch at the file your agent is writing and watch it think in real
+Point agentvu at the file your agent is writing and watch it think in real
 time:
 
 ```sh
-agentwatch session.jsonl --follow
+agentvu session.jsonl --follow
 ```
 
 It tails the file and re-renders the dashboard every time a new event is
@@ -58,7 +58,7 @@ appended.
 ### JSON output
 
 ```sh
-agentwatch session.jsonl --json   # parsed events + a computed summary
+agentvu session.jsonl --json   # parsed events + a computed summary
 ```
 
 ## Record a session
@@ -67,7 +67,7 @@ agentwatch session.jsonl --json   # parsed events + a computed summary
 
 ```ts
 import { generateText } from "ai";
-import { createRecorder, recordStep } from "agentwatch";
+import { createRecorder, recordStep } from "agentvu";
 
 const rec = createRecorder({ out: "session.jsonl" });
 
@@ -85,10 +85,10 @@ rec.close();
 Then, in another terminal:
 
 ```sh
-agentwatch session.jsonl --follow
+agentvu session.jsonl --follow
 ```
 
-`recordStep` only depends on the *shape* of the AI SDK step — agentwatch does
+`recordStep` only depends on the *shape* of the AI SDK step — agentvu does
 not import the `ai` package, so it stays dependency-light.
 
 ### Recording API
@@ -97,7 +97,7 @@ not import the `ai` package, so it stays dependency-light.
 event (and, when `out` is set, appends one JSONL line):
 
 ```ts
-import { createRecorder } from "agentwatch";
+import { createRecorder } from "agentvu";
 
 const rec = createRecorder({ out: "session.jsonl" });
 
@@ -132,7 +132,7 @@ discriminator:
 ### Cost
 
 ```ts
-import { costOf } from "agentwatch";
+import { costOf } from "agentvu";
 
 costOf({ inputTokens: 540, outputTokens: 120, model: "gpt-4o" }); // ≈ USD
 ```
@@ -150,8 +150,8 @@ import {
   parseJsonl, encodeEvent, isAgentEvent,
   summarize, costOf, priceOf, PRICES,
   formatDuration, formatCost, compactValue,
-} from "agentwatch";
-import type { AgentEvent, Recorder, AiSdkStep, SessionSummary } from "agentwatch";
+} from "agentvu";
+import type { AgentEvent, Recorder, AiSdkStep, SessionSummary } from "agentvu";
 ```
 
 ## License

@@ -1,5 +1,5 @@
 /**
- * The recorder: the write side of agentwatch.
+ * The recorder: the write side of agentvu.
  *
  * `createRecorder()` returns a small object whose methods push fully-formed
  * events into an in-memory array and, optionally, append them as JSONL to a

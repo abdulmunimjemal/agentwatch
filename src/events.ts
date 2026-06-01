@@ -1,5 +1,5 @@
 /**
- * The agentwatch event model.
+ * The agentvu event model.
  *
  * An agent run is recorded as a flat, ordered stream of JSON-serializable
  * events. Each event carries a `ts` (epoch milliseconds) and a `type`

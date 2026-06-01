@@ -1,5 +1,5 @@
 /**
- * The Ink dashboard — the read side of agentwatch.
+ * The Ink dashboard — the read side of agentvu.
  *
  * <Dashboard> renders a header of aggregate stats followed by a timeline of
  * events. It is a pure presentational component over an `events` array, so it
@@ -113,7 +113,7 @@ export function Dashboard({ events, title, follow }: DashboardProps): React.Reac
     <Box flexDirection="column">
       <Box>
         <Text bold color="cyan">
-          agentwatch
+          agentvu
         </Text>
         {title ? <Text dimColor> {title}</Text> : null}
         {follow ? (

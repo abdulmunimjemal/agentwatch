@@ -2,12 +2,12 @@
  * Vercel AI SDK adapter.
  *
  * This module deliberately does NOT import the `ai` package. It only models
- * the *shape* of the object the SDK hands to `onStepFinish`, so agentwatch
+ * the *shape* of the object the SDK hands to `onStepFinish`, so agentvu
  * stays a zero-runtime-dependency-on-`ai` library. The one-line integration:
  *
  * ```ts
  * import { generateText } from "ai";
- * import { createRecorder, recordStep } from "agentwatch";
+ * import { createRecorder, recordStep } from "agentvu";
  *
  * const rec = createRecorder({ out: "session.jsonl" });
  * await generateText({
@@ -65,7 +65,7 @@ function outputTokensOf(usage: AiSdkUsage): number {
 }
 
 /**
- * Map a single AI-SDK `onStepFinish` step into agentwatch events, recording
+ * Map a single AI-SDK `onStepFinish` step into agentvu events, recording
  * them in order: assistant text (if any) → tool calls → tool results → usage.
  * Returns nothing; everything is recorded through `recorder`.
  */

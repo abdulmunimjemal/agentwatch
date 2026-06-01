@@ -1,5 +1,5 @@
 {
-  "name": "agentwatch",
+  "name": "agentvu",
   "version": "0.1.0",
   "description": "Record your AI agent's run as structured events and watch it think, live, in a beautiful terminal dashboard.",
   "keywords": [
@@ -15,7 +15,7 @@
   ],
   "type": "module",
   "bin": {
-    "agentwatch": "./dist/cli.js"
+    "agentvu": "./dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -40,11 +40,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/abdulmunimjemal/agentwatch.git"
+    "url": "git+https://github.com/abdulmunimjemal/agentvu.git"
   },
-  "homepage": "https://oss.munim.io/agentwatch/",
+  "homepage": "https://oss.munim.io/agentvu/",
   "bugs": {
-    "url": "https://github.com/abdulmunimjemal/agentwatch/issues"
+    "url": "https://github.com/abdulmunimjemal/agentvu/issues"
   },
   "dependencies": {
     "ink": "^5.1.0",
